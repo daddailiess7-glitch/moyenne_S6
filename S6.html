@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Calcul Moyenne Semestre 6 </title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef2f7;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #003366;
+        }
+        .module {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .module h2 {
+            background: #003366;
+            color: white;
+            padding: 8px;
+            border-radius: 5px;
+        }
+        input {
+            width: 70px;
+            margin: 5px 10px 5px 0;
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        #calculer {
+            background: #28a745;
+            color: white;
+        }
+        #reset {
+            background: #dc3545;
+            color: white;
+        }
+        .result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            input {
+                width: 50px;
+                margin: 5px 5px 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Calcul de la Moyenne du Semestre 6</h1>
+
+<div class="module">
+    <h2>ASLD</h2>
+    Examen <input id="EXAMASLD" type="number" min="0" max="20">
+    TP <input id="TPASLD" type="number" min="0" max="20">
+    TD <input id="TDASLD" type="number" min="0" max="20">
+</div>
+
+<div class="module">
+    <h2>TS</h2>
+    Examen <input id="EXAMTS" type="number" min="0" max="20">
+    TD <input id="TDTS" type="number" min="0" max="20">
+    TP <input id="TPTS" type="number" min="0" max="20">
+</div>
+
+<div class="module">
+    <h2>Optimisation </h2>
+    Examen <input id="EXAOPTI" type="number" min="0" max="20">
+    TD <input id="TDOPTI" type="number" min="0" max="20">
+    TP <input id="TPOPTI" type="number" min="0" max="20">
+</div>
+
+<div class="module">
+    <h2>Régulation</h2>
+    Examen <input id="EXAMREGU" type="number" min="0" max="20">
+    TP <input id="TPREGU" type="number" min="0" max="20">
+</div>
+
+<div class="module">
+    <h2>InterMilan</h2>
+    Examen <input id="EXAMINTER" type="number" min="0" max="20">
+</div>
+
+<div class="module">
+    <h2>Programmation C++</h2>
+    TP <input id="TPprogramation" type="number" min="0" max="20">
+</div>
+
+<div class="module">
+    <h2>MicroControleur</h2>
+    Examen <input id="EXAMMICRO" type="number" min="0" max="20">
+    TD <input id="TDMICRO" type="number" min="0" max="20">
+    TP <input id="TPMICRO" type="number" min="0" max="20">
+</div>
+
+
+<div class="module">
+    <h2>API</h2>
+    Examen <input id="EXAMAPI" type="number" min="0" max="20">
+    TD <input id="TDAPI" type="number" min="0" max="20">
+    TP <input id="TPAPI" type="number" min="0" max="20">
+</div>
+
+<div class="module">
+    <h2>STAGE</h2>
+    TP <input id="NOTESTAGE" type="number" min="0" max="20">
+</div>
+    
+<div style="text-align: center; margin-top: 20px;">
+    <button id="calculer" onclick="calculer()">Calculer la Moyenne</button>
+    <button id="reset" onclick="resetForm()">Réinitialiser</button>
+</div>
+    
+
+
+<div class="result" id="resultat"></div>
+
+<script>
+function getValue(id) {
+    let val = document.getElementById(id).value;
+    return val === "" || isNaN(val) ? 0 : parseFloat(val);
+}
+
+function calculer() {
+    let coef = 19;
+
+    let MOYAPI = ((getValue("EXAMAPI") * 0.6) + (getValue("TDAPI") * 0.2) + (getValue("TPAPI") * 0.2)) * 3;
+    let MOYMicroControleur = ((getValue("EXAMMICRO") * 0.6) + (getValue("TDMICRO") * 0.2) + (getValue("TPMICRO") * 0.2)) * 3;
+    let MOYProgrammation = getValue("TPprogramation");
+    let MOYInterMilan = getValue("EXAMINTER");
+    let MOYRégulation = ((getValue("EXAMREGU") * 0.6) + (getValue("TPREGU") * 0.4)) * 2;
+    let MOYOptimisation = ((getValue("EXAOPTI") * 0.6) + (getValue("TDOPTI") * 0.2) + (getValue("TPOPTI") * 0.2)) * 3;
+    let MOYTS = ((getValue("EXAMTS") * 0.6) + (getValue("TDTS") * 0.2) + (getValue("TPTS") * 0.2)) * 2;
+    let MOYASLD = ((getValue("EXAMASLD") * 0.6) + (getValue("TPASLD") * 0.2) + (getValue("TDASLD") * 0.2)) * 3;
+    let MOYSTAG = getValue("NOTESTAGE");
+
+    let moyenne = (MOYAPI + MOYMicroControleur + MOYProgrammation + MOYInterMilan +
+                   MOYRégulation + MOYOptimisation + MOYTS +
+                   MOYASLD + MOYSTAG) / coef;
+
+    let msg = moyenne >= 10 ? "✅ Succès – Msahtek Semestre validé" : "❌ Échec";
+    let resultatDiv = document.getElementById("resultat");
+
+    resultatDiv.innerHTML = "Moyenne du semestre : " + moyenne.toFixed(2) + "<br>" + msg;
+    resultatDiv.style.color = moyenne >= 10 ? "green" : "red";
+}
+
+function resetForm() {
+    document.querySelectorAll('input').forEach(input => input.value = "");
+    document.getElementById("resultat").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
